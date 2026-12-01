@@ -1,8 +1,10 @@
 #include <algorithm>
 #include <fstream>
 #include <iostream>
+#include <ranges>
 #include <string>
 #include <vector>
+#include <utility>
 #include <unordered_map>
 
 
@@ -43,7 +45,7 @@ void Day1Part1Answer(const vector<int>& partsList, long long& prodcut)
 		map[pl]++;
 	}
 
-	for (int i = 0; i < 3; i++)
+	/*for (int i = 0; i < 3; i++)
 	{
 		auto maxPart = std::max_element(map.begin(), map.end(),
 			[](const auto& a, const auto& b) {
@@ -51,8 +53,19 @@ void Day1Part1Answer(const vector<int>& partsList, long long& prodcut)
 			});
 			prodcut *= maxPart->second;
 			map[maxPart->first] = 0;
+	}*/
+
+	vector<pair<int, int>> v1 {}; 
+	for (const auto& [key, value] : map)
+	{
+		v1.push_back(pair<int, int>(key, value));
 	}
 
+	std::ranges::sort(v1, std::ranges::greater{}, &std::pair<int, int>::second);
+	for (int i = 0; i < 3; i++)
+	{
+		prodcut *= v1[i].first;
+	}
 
 
 }
