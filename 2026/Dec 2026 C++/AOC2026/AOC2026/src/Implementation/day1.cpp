@@ -45,16 +45,6 @@ void Day1Part1Answer(const vector<int>& partsList, long long& prodcut)
 		map[pl]++;
 	}
 
-	/*for (int i = 0; i < 3; i++)
-	{
-		auto maxPart = std::max_element(map.begin(), map.end(),
-			[](const auto& a, const auto& b) {
-				return a.second < b.second;
-			});
-			prodcut *= maxPart->second;
-			map[maxPart->first] = 0;
-	}*/
-
 	vector<pair<int, int>> v1 {}; 
 	for (const auto& [key, value] : map)
 	{
