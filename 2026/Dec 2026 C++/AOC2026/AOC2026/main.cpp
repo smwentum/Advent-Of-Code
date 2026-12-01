@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include "src/Includes/fakeDay1.h"
+#include "src/Includes/day1.h"
 
 using namespace std;
 
@@ -12,6 +13,11 @@ int main()
 	cout << "\n\n\n" << endl;
 	FakeDay1Part1();
 	FakeDay1Part2();
+	cout << "\n\n\n" << endl;
+
+	cout << "\n\n\n" << endl;
+	Day1Part1(std::string(DATA_PATH)+ "Day1.txt");
+	Day1Part2(std::string(DATA_PATH) + "Day1.txt");
 	cout << "\n\n\n" << endl;
 	
 }
