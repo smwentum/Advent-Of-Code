@@ -17,6 +17,7 @@ int main()
 
 	cout << "\n\n\n" << endl;
 	Day1Part1(std::string(DATA_PATH)+ "Day1.txt");
+	Day1Part2(std::string(DATA_PATH) + "Day1.txt");
 	cout << "\n\n\n" << endl;
 	
 }
