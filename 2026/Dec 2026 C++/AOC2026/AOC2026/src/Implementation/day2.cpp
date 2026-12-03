@@ -5,10 +5,12 @@
 using namespace std;
 
 string getDay2File(string filename);
+long long countOfSteps(string commands); 
 
 void Day2Part1(string fileName)
 {
 	string commands = getDay2File(fileName);
+	cout << "Day 2 Part 1: " << countOfSteps(commands);
 }
 
 long long countOfSteps(string commands)
@@ -21,12 +23,18 @@ long long countOfSteps(string commands)
 
 	for (int i = 0; i < commands.size(); i++)
 	{
-
+		//currentPostion = 1;
+		if (field[currentPostion % 6] == commands[i])
+		{
+			ans++;
+			currentPostion = (currentPostion + 1) % 6;
+		}
 		while (field[currentPostion % 6] != commands[i])
 		{
 			ans++; 
 			currentPostion = (currentPostion + 1) % 6;
 		}
+		//currentPostion++;
 	}
 
 	return ans; 
