@@ -3,6 +3,8 @@
 #include <string>
 #include <unordered_map>
 
+#include "../Includes/day2.h"
+
 using namespace std;
 
 string getDay2File(string filename);
@@ -11,7 +13,7 @@ long long countOfSteps(string commands);
 void Day2Part1(string fileName)
 {
 	string commands = getDay2File(fileName);
-	cout << "Day 2 Part 1: " << countOfSteps(commands);
+	cout << "Day 2 Part 1: " << countOfSteps(commands) << endl;
 }
 
 long long countOfSteps(string commands)
@@ -44,7 +46,7 @@ long long countOfSteps(string commands)
 void Day2Part2(string fileName)
 {
 	string commands = getDay2File(fileName);
-	cout << "Day 2 Part 1: " << countOfSteps(commands);
+	cout << "Day 2 Part 2: " << countOfSteps(getMaxCountOfSteps(commands)) << endl;
 }
 
 string getMaxCountOfSteps(string commands)
