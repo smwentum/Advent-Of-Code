@@ -22,7 +22,7 @@ int main()
 	cout << "\n\n\n" << endl;
 
 	cout << "\n\n\n" << endl;
-	Day2Part1(std::string(DATA_PATH) + "Day1.txt");
+	Day2Part1(std::string(DATA_PATH) + "Day2.txt");
 	//Day1Part2(std::string(DATA_PATH) + "Day1.txt");
 	cout << "\n\n\n" << endl;
 
