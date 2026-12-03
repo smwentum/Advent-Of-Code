@@ -3,13 +3,18 @@
 #include<vector>
 #include<string>
 
-using namespace std; 
+#include "../Includes/day3.h"
 
+using namespace std; 
+void GetFileInput(const string fileName, vector<string>& lines);
 
 
 void Day3Part1(string fileName)
 {
-	
+	vector<string> lines{};
+	GetFileInput(fileName, lines);
+
+	cout << "Day 3 Part 1: " << countNumberOfSqures(lines) << endl;
 }
 
 

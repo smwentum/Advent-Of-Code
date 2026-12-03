@@ -5,6 +5,7 @@
 #include "src/Includes/fakeDay1.h"
 #include "src/Includes/day1.h"
 #include "src/Includes/day2.h"
+#include "src/Includes/day3.h"
 
 using namespace std;
 
@@ -22,6 +23,10 @@ int main()
 	cout <<  endl;
 	Day2Part1(std::string(DATA_PATH) + "Day2.txt");
 	Day2Part2(std::string(DATA_PATH) + "Day2.txt");
+	cout << "\n" << endl;
+
+	Day3Part1(std::string(DATA_PATH) + "Day3.txt");
+	//Day2Part2(std::string(DATA_PATH) + "Day2.txt");
 	cout << "\n" << endl;
 
 
