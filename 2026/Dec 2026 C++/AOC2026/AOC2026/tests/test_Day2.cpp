@@ -29,3 +29,13 @@ TEST(Day2Part1, TestCase4)
 {
 	EXPECT_EQ(countOfSteps("obbvb"), 16);
 }
+
+TEST(Day2Part2, TestCase1)
+{
+	EXPECT_EQ(getMaxCountOfSteps("rybryb"), "rrbbyy");
+}
+
+TEST(Day2Part2, TestCase2)
+{
+	EXPECT_EQ(getMaxCountOfSteps("vrvbvg"), "rvvvbg");
+}

@@ -1,6 +1,7 @@
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <unordered_map>
 
 using namespace std;
 
@@ -40,9 +41,56 @@ long long countOfSteps(string commands)
 	return ans; 
 }
 
-void Day2Part2(string filename)
+void Day2Part2(string fileName)
 {
+	string commands = getDay2File(fileName);
+	cout << "Day 2 Part 1: " << countOfSteps(commands);
+}
 
+string getMaxCountOfSteps(string commands)
+{
+	//get character count of of commands
+	char startAt = 'r';
+	unordered_map<char, int> letterCounts{};
+	unordered_map<char, string> bestGuess{};
+	bestGuess['r'] = "rvbgyo";
+	bestGuess['o'] = "orvbgy";
+	bestGuess['y'] = "yorvbg";
+	bestGuess['g'] = "gyorvb";
+	bestGuess['b'] = "bgyorv";
+	bestGuess['v'] = "vbgyor";
+
+	for (auto c : commands)
+	{
+		if (!letterCounts.contains(c))
+		{
+			letterCounts[c] = 0; 
+		}
+		letterCounts[c]++;
+
+	}
+
+
+	string ans = "";
+	char startPostion = 'r';
+	int i = 0; 
+	while (ans.size() < commands.size())
+	{
+		string guesses = bestGuess[startPostion];
+		for (int j = 0; j < guesses.size(); j++)
+		{
+			if (letterCounts.contains(guesses[j]) && letterCounts[guesses[j]] > 0)
+			{
+				ans += guesses[j];
+				startPostion = guesses[j];
+				letterCounts[guesses[j]]--;
+				break; 
+			}
+		}
+		i++; 
+	}
+
+	return ans;
 }
 
 string getDay2File(string filename)

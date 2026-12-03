@@ -21,7 +21,7 @@ int main()
 	Day1Part2(std::string(DATA_PATH) + "Day1.txt");
 	cout <<  endl;
 	Day2Part1(std::string(DATA_PATH) + "Day2.txt");
-	//Day1Part2(std::string(DATA_PATH) + "Day1.txt");
+	Day1Part2(std::string(DATA_PATH) + "Day2.txt");
 	cout << "\n" << endl;
 
 
