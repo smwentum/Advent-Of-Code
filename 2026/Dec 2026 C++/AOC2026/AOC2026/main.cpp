@@ -6,30 +6,29 @@
 #include "src/Includes/day1.h"
 #include "src/Includes/day2.h"
 #include "src/Includes/day3.h"
+#include "src/Includes/day4.h"
 
 using namespace std;
 
 int main()
 {
-	cout << "Advent of Code 2026" << "\n" << "By Sai" << endl;
+	cout << "Advent of Code 2026" << "\n" << "By Sai W." << endl;
 	cout << "\n" << endl;
 	FakeDay1Part1();
 	FakeDay1Part2();
 	cout <<  endl;
-
-	
+		
 	Day1Part1(std::string(DATA_PATH)+ "Day1.txt");
 	Day1Part2(std::string(DATA_PATH) + "Day1.txt");
 	cout <<  endl;
 	Day2Part1(std::string(DATA_PATH) + "Day2.txt");
 	Day2Part2(std::string(DATA_PATH) + "Day2.txt");
 	cout << "\n" << endl;
-
 	Day3Part1(std::string(DATA_PATH) + "Day3.txt");
-	//too high 102201
 	Day3Part2(std::string(DATA_PATH) + "Day3.txt");
 	cout << "\n" << endl;
-
+	Day4Part1(std::string(DATA_PATH) + "Day3.txt");
+	Day4Part2(std::string(DATA_PATH) + "Day3.txt");
 
 	
 }
