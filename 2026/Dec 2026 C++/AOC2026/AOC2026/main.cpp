@@ -26,7 +26,8 @@ int main()
 	cout << "\n" << endl;
 
 	Day3Part1(std::string(DATA_PATH) + "Day3.txt");
-	//Day2Part2(std::string(DATA_PATH) + "Day2.txt");
+	//too high 102201
+	Day3Part2(std::string(DATA_PATH) + "Day3.txt");
 	cout << "\n" << endl;
 
 
