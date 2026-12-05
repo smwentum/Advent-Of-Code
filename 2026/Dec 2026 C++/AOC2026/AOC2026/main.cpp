@@ -7,6 +7,7 @@
 #include "src/Includes/day2.h"
 #include "src/Includes/day3.h"
 #include "src/Includes/day4.h"
+#include "src/Includes/day5.h"
 
 using namespace std;
 
@@ -32,6 +33,11 @@ int main()
 	//8264 too high  
 	Day4Part1(std::string(DATA_PATH) + "Day4.txt");
 	Day4Part2(std::string(DATA_PATH) + "Day4.txt");
-
+	cout << "\n" << endl;
+	
+	//8132 too low
+	Day5Part1();
+	//Day4Part2(std::string(DATA_PATH) + "Day4.txt");
+	cout << "\n" << endl;
 	
 }
