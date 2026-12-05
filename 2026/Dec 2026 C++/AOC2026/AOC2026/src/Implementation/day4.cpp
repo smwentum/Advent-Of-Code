@@ -11,10 +11,12 @@ void Day4Part1(string fileName)
 {
 	vector<string> lines{};
 	getDay4Input(fileName, lines);
-	long long ans = { 0 }; 
+	long long ans = { 0 };
+	long long t;
 	for (auto line : lines)
 	{
-		ans += minNumberOfInstructions(line);
+		t = minNumberOfInstructions(line);
+		ans += t;
 	}
 
 	cout << "Day 4: Part 1: " << ans << endl;
@@ -37,7 +39,7 @@ long long minNumberOfInstructions(string barcode)
 	}
 	else
 	{
-		for (int nth = 2; nth < barcode.size(); nth++)
+		for (int nth = 1; nth < barcode.size(); nth++)
 		{
 			bool isPossible = { true };
 			for (int k = 0; k < nth; k++)

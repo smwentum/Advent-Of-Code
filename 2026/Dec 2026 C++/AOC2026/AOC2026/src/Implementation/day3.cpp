@@ -87,35 +87,7 @@ long long countNumberOfRotatedSqures(set<pair<int, int>> set, vector< pair<int, 
 
 	return count/2;
 
-	//long long count{ 0 };
-	//for (int squareSize = 1; squareSize <= lines.size(); squareSize++)
-	//{
-
-	//	for (int r = 0; r < lines.size() - squareSize; r++)
-	//	{
-
-	//		for (int c = 0; c < lines.size()- squareSize; c++)
-	//		{
-	//			for (int offset = 0; offset < squareSize; offset++)
-	//			{
-	//				if (//lines[r][c + offset] == '#'&& 
-	//					lines[r][c + offset] == lines[r + squareSize - offset][c]
-	//					&& lines[r + offset][c + squareSize] ==
-	//					lines[r + squareSize][c + squareSize - offset]
-	//					//&& lines[r + offset][c + squareSize] == '#'
-	//					)
-	//				{
-	//					count++; 
-	//				}
-	//			}
-	//		}
-	//	}
-	//}
-
-
-
-		
-	return count;
+	
 }
 
 
