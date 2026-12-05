@@ -142,7 +142,7 @@ void GetFilePart2Input(const string fileName, vector<string>& lines,
 
 	if (!file.is_open())
 	{
-		cout << "cant open the file " << fileName;
+		cout << "cant open the file: " << fileName;
 	}
 
 	string line{};

@@ -1,10 +1,23 @@
+#include <iostream>
+#include <fstream>
 #include <string>
+#include <vector>
+
+#include "../Includes/day4.h"
 
 using namespace std;
 
 void Day4Part1(string fileName)
 {
+	vector<string> lines{};
+	getDay4Input(fileName, lines);
+	long long ans = { 0 }; 
+	for (auto line : lines)
+	{
+		ans += minNumberOfInstructions(line);
+	}
 
+	cout << "Day 4: Part 1: " << ans << endl;
 }
 
 long long minNumberOfInstructions(string barcode)
@@ -74,5 +87,22 @@ long long minNumberOfInstructions(string barcode)
 
 void Day4Part2(string fileName)
 {
+
+}
+
+void getDay4Input(string fileName, vector<string>& lines)
+{
+	ifstream file(fileName);
+
+	if (!file.is_open())
+	{
+		cerr << "\033[1;31m" << "cant open the file: " << fileName << "\033[0m\n\n";
+	}
+
+	string line;
+	while (getline(file, line))
+	{
+		lines.push_back(line);
+	}
 
 }
