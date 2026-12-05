@@ -37,7 +37,7 @@ int main()
 	
 	//8132 too low
 	Day5Part1();
-	//Day4Part2(std::string(DATA_PATH) + "Day4.txt");
+	Day5Part2();
 	cout << "\n" << endl;
 	
 }
