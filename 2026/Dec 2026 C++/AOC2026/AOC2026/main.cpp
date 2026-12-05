@@ -32,6 +32,7 @@ int main()
 	//8264 too high  
 	Day4Part1(std::string(DATA_PATH) + "Day4.txt");
 	Day4Part2(std::string(DATA_PATH) + "Day4.txt");
+	cout << "\n" << endl;
 
 	
 }
