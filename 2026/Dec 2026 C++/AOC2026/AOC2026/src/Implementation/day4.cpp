@@ -89,6 +89,10 @@ long long minNumberOfInstructions(string barcode)
 
 void Day4Part2(string fileName)
 {
+	string line{};
+	getDay4InputPart2(fileName, line);
+	long long ans = { minNumberOfInstructions(line)};
+	cout << "Day 4: Part 2: " << ans << endl;
 
 }
 
@@ -105,6 +109,24 @@ void getDay4Input(string fileName, vector<string>& lines)
 	while (getline(file, line))
 	{
 		lines.push_back(line);
+	}
+
+}
+
+void getDay4InputPart2(const string fileName, string &line)
+{
+	ifstream file(fileName);
+
+	if (!file.is_open())
+	{
+		cerr << "\033[1;31m" << "cant open the file: " << fileName << "\033[0m\n\n";
+	}
+
+	string ans{""};
+	string line1;
+	while (getline(file, line1))
+	{
+		line += line1;
 	}
 
 }
