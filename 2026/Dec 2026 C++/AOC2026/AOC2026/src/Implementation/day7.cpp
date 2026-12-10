@@ -51,8 +51,32 @@ void Day7Part1(std::string fileName)
 					if (!dict.contains(words[0]))
 					{
 						pair<double, double> a = dict[words[3]];
-						pair<double, double> b = dict[words[3]];
+						pair<double, double> b = dict[words[5]];
 						pair<double, double> c((a.first+b.first)/2, (a.second+b.second)/2 );
+						dict[words[0]] = c;
+					}
+				}
+			}
+
+			else if (insruction.contains("from"))
+			{
+				vector<string> words = std::views::split(insruction, ' ')
+					| std::ranges::to<vector<string>>();
+
+				if (dict.contains(words[4]) )
+				{
+					if (!dict.contains(words[0]))
+					{
+						pair<double, double> a = dict[words[4]];
+						
+						vector<string> pt = std::views::split(words[2],',')
+							| std::ranges::to<vector<string>>(); 
+
+						pair<double, double> c(a.first + stod(pt[0]), a.second + stod(pt[1]));
+						dict[words[0]] = c;
+
+
+						//pair<double, double> c((a.first + b.first) / 2, (a.second + b.second) / 2);
 					}
 				}
 			}
