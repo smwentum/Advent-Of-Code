@@ -1,0 +1,109 @@
+#include <algorithm>
+#include <iostream>
+#include < fstream>
+
+#include<string>
+#include<vector>
+#include<ranges>
+#include <map>
+
+#include "../Includes/day7.h"
+
+using namespace std; 
+
+//I have an idea 
+void Day7Part1(std::string fileName)
+{
+
+	vector<string> instructions{};
+	map<string, pair<double, double>> dict{};
+
+	GetInput(fileName, instructions);
+	
+	while (true)
+	{
+		for (string insruction : instructions)
+		{
+			//type 1 instruction
+			if (insruction.contains("at"))
+			{
+				vector<string> words = std::views::split(insruction, ' ')
+					| std::ranges::to<vector<string>>(); 
+
+				if (!dict.contains(words[0]))
+				{
+					vector<string> point = std::views::split(words[words.size() - 1],',')
+						| std::ranges::to<vector<string>>();
+
+					pair<double, double> pt(std::stod(point[0]), std::stod(point[1]));
+   				    dict[words[0]] = pt; 
+				}
+			}
+
+			//type 2 instruction
+			else if (insruction.contains("between"))
+			{
+				vector<string> words = std::views::split(insruction, ' ')
+					| std::ranges::to<vector<string>>();
+
+				if (dict.contains(words[5]) && dict.contains(words[3]))
+				{
+					if (!dict.contains(words[0]))
+					{
+						pair<double, double> a = dict[words[3]];
+						pair<double, double> b = dict[words[5]];
+						pair<double, double> c((a.first+b.first)/2, (a.second+b.second)/2 );
+						dict[words[0]] = c;
+					}
+				}
+			}
+
+			else if (insruction.contains("from"))
+			{
+				vector<string> words = std::views::split(insruction, ' ')
+					| std::ranges::to<vector<string>>();
+
+				if (dict.contains(words[4]) )
+				{
+					if (!dict.contains(words[0]))
+					{
+						pair<double, double> a = dict[words[4]];
+						
+						vector<string> pt = std::views::split(words[2],',')
+							| std::ranges::to<vector<string>>(); 
+
+						pair<double, double> c(a.first + stod(pt[0]), a.second + stod(pt[1]));
+						dict[words[0]] = c;
+
+
+						//pair<double, double> c((a.first + b.first) / 2, (a.second + b.second) / 2);
+					}
+				}
+			}
+		}
+
+		if (dict.contains("SHOVEL"))
+		{
+			cout << "Day 7 part 1: " << dict["SHOVEL"].first << "," << dict["SHOVEL"].second;
+			break; 
+		}
+	}
+}
+
+void GetInput(const string fileName, vector<string>& lines)
+{
+	ifstream file(fileName);
+
+	if (!file.is_open())
+	{
+		cerr << "\033[1;31m" << "cant open the file: " << fileName << "\033[0m\n\n";
+	}
+
+	string line;
+	while (getline(file, line))
+	{
+		lines.push_back(line);
+	}
+
+
+}
