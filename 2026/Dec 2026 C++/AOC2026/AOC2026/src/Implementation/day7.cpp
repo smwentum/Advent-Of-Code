@@ -39,6 +39,29 @@ void Day7Part1(std::string fileName)
    				    dict[words[0]] = pt; 
 				}
 			}
+
+			//type 2 instruction
+			else if (insruction.contains("between"))
+			{
+				vector<string> words = std::views::split(insruction, ' ')
+					| std::ranges::to<vector<string>>();
+
+				if (dict.contains(words[5]) && dict.contains(words[3]))
+				{
+					if (!dict.contains(words[0]))
+					{
+						pair<double, double> a = dict[words[3]];
+						pair<double, double> b = dict[words[3]];
+						pair<double, double> c((a.first+b.first)/2, (a.second+b.second)/2 );
+					}
+				}
+			}
+		}
+
+		if (dict.contains("SHOVEL"))
+		{
+			cout << "Day 7 part 1: " << dict["SHOVEL"].first << "," << dict["SHOVEL"].second;
+			break; 
 		}
 	}
 }
