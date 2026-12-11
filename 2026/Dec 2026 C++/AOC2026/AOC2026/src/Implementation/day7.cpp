@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <Eigen/Dense>
 #include <iostream>
 #include < fstream>
 
@@ -84,10 +85,162 @@ void Day7Part1(std::string fileName)
 
 		if (dict.contains("SHOVEL"))
 		{
-			cout << "Day 7 part 1: " << dict["SHOVEL"].first << "," << dict["SHOVEL"].second;
+			cout << "Day 7 part 1: " << dict["SHOVEL"].first << "," << dict["SHOVEL"].second << endl;
+		
 			break; 
 		}
 	}
+}
+
+void Day7Part1V2(std::string fileName)
+{
+	vector<string> instructions{};
+	map<string, pair<double, double>> dict{};
+
+	GetInput(fileName, instructions);
+
+	//map all the variables to a number 
+	map<string, int> vars{};
+
+	for (string insruction : instructions)
+	{
+		//type 1 instruction
+		if (insruction.contains("at"))
+		{
+			vector<string> words = std::views::split(insruction, ' ')
+				| std::ranges::to<vector<string>>();
+
+			if (!vars.contains(words[0]))
+			{
+				vars[words[0]] = vars.size();
+			}
+		}
+
+		//type 2 instruction
+		else if (insruction.contains("between"))
+		{
+			vector<string> words = std::views::split(insruction, ' ')
+				| std::ranges::to<vector<string>>();
+
+			if (!vars.contains(words[0]))
+			{
+				vars[words[0]] = vars.size();
+			}
+			if (!vars.contains(words[3]))
+			{
+				vars[words[3]] = vars.size();
+			}
+			if (!vars.contains(words[5]))
+			{
+				vars[words[5]] = vars.size();
+			}
+
+		}
+
+		else if (insruction.contains("from"))
+		{
+			vector<string> words = std::views::split(insruction, ' ')
+				| std::ranges::to<vector<string>>();
+
+			if (!vars.contains(words[0]))
+			{
+				vars[words[0]] = vars.size();
+			}
+
+			if (!vars.contains(words[4]))
+			{
+				vars[words[4]] = vars.size();
+			}
+
+
+		}
+	}
+
+
+	//now create the matrix
+	int numberOfEquations = instructions.size(); 
+	int numberOfVars = vars.size(); 
+	Eigen::MatrixXd A(numberOfEquations, numberOfVars);
+	Eigen::MatrixXd b(numberOfEquations,2);
+	A.setZero();
+	b.setZero();
+	for (int i = 0; i < instructions.size(); i++)
+	{
+		string insruction = instructions[i];
+
+		//type 1 instruction
+		if (insruction.contains("at"))
+		{
+			vector<string> words = std::views::split(insruction, ' ')
+				| std::ranges::to<vector<string>>();
+
+			A(i, vars[words[0]]) = 1;
+
+			vector<string> point = std::views::split(words[words.size() - 1], ',')
+				| std::ranges::to<vector<string>>();
+
+
+			b(i, 0) = std::stod(point[0]);
+			b(i, 1) = std::stod(point[1]);
+
+		}
+
+
+		//type 2 instruction
+		else if (insruction.contains("between"))
+		{
+			vector<string> words = std::views::split(insruction, ' ')
+				| std::ranges::to<vector<string>>();
+
+			A(i, vars[words[0]]) = 2;
+			A(i, vars[words[3]]) = -1;
+			A(i, vars[words[5]]) = -1;
+			b(i, 0) = 0;
+			b(i, 1) = 0;
+
+
+		}
+
+		else if (insruction.contains("from"))
+		{
+			vector<string> words = std::views::split(insruction, ' ')
+				| std::ranges::to<vector<string>>();
+
+		
+
+			pair<double, double> a = dict[words[4]];
+
+			vector<string> pt = std::views::split(words[2], ',')
+				| std::ranges::to<vector<string>>();
+
+			pair<double, double> c(a.first + stod(pt[0]), a.second + stod(pt[1]));
+			dict[words[0]] = c;
+
+
+			A(i, vars[words[0]]) = 1;
+			A(i, vars[words[4]]) = -1;
+			b(i, 0) = stod(pt[0]);
+			b(i, 1) = stod(pt[1]);
+
+
+					//pair<double, double> c((a.first + b.first) / 2, (a.second + b.second) / 2);
+				
+			
+		}
+	}
+
+	//cout << A << endl << endl; 
+	//cout << b << endl << endl;
+
+
+	Eigen::MatrixXd X = A.colPivHouseholderQr().solve(b);
+	//cout << X << endl; 
+	//cout << vars["SHOVEL"] << endl;
+	cout << "Day 7 Part 1 V2: " << X(vars["SHOVEL"],0) << ","<< X(vars["SHOVEL"], 1) << endl;
+
+
+
+
 }
 
 

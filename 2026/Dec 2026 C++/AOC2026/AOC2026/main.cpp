@@ -2,6 +2,8 @@
 //
 
 #include <iostream>
+#include <Eigen/Dense>
+
 #include "src/Includes/fakeDay1.h"
 #include "src/Includes/day1.h"
 #include "src/Includes/day2.h"
@@ -48,9 +50,12 @@ int main()
 
 
 	Day7Part1(std::string(DATA_PATH) + "Day7.txt");
+	Day7Part1V2(std::string(DATA_PATH) + "Day7.txt");
 	Day7Part2(std::string(DATA_PATH) + "Day7.txt");
 
 	cout << "\n" << endl;
+
+
 
 	
 }
