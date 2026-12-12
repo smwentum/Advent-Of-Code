@@ -31,6 +31,24 @@ void Day8Part1(std::string fileName)
 
 }
 
+void Day8Part2(std::string fileName)
+{
+	IntroInformation info;
+	GetInformation(fileName, info);
+	rules.clear();
+	fillRules(30000000, info.seed.size());
+	cout << "Day 8 Part 2: ";
+	info.start += 100000000000000;
+	for (long long i = 0; i < info.length; i++)
+	{
+		cout << getValue(i + info.start, info.seed);
+	}
+	cout << endl;
+
+
+
+}
+
 
 void fillRules(long long numberOfSteps,long long len )
 {
@@ -74,6 +92,8 @@ char getValue(long long index, const string password)
 			return getValue(end1-v,password);
 		}
 	}
+	cout << "Something is wrong" << endl;
+	return 'Q';
 
 }
 
