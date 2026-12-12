@@ -14,8 +14,7 @@ using namespace std;
 
 static vector<tuple<long long, long long, long long, long long>> rules {};
 
-void fillRules(long long numberOfSteps,long long len);
-char getValue(long long index, const string password);
+
 void Day8Part1(std::string fileName)
 {
 	IntroInformation info; 
@@ -24,7 +23,7 @@ void Day8Part1(std::string fileName)
 	cout << "Day 8 Part 1: " ; 
 	for (int i = 0; i < info.length; i++)
 	{
-		cout << getValue(i+info.start-1, info.seed);
+		cout << getValue(i+info.start, info.seed);
 	}
 	cout << endl;
 
@@ -36,25 +35,26 @@ void Day8Part1(std::string fileName)
 void fillRules(long long numberOfSteps,long long len )
 {
 	long long length = 0;
-	long long start = len; 
+	long long start = len+1; 
 	for (long long i = 0; i < numberOfSteps; i++)
 	{
 		long long beg = start;
 		long long end = start + length ;
 
-		rules.push_back(tuple<long long, long long, long long , long long>(end, beg,start-len,start+length-len));
+		rules.push_back(tuple<long long, long long, 
+								long long , long long>(end, beg,i+1,i+1+length));
 
 		length++; 
-		start++; 
+		start+=length; 
 	}
 }
 
 char getValue(long long index, const string password)
 {
 	//baseCase; 
-	if (index < password.size())
+	if (index <= password.size())
 	{
-		return password[index];
+		return password[index-1];
 	}
 
 
@@ -71,7 +71,7 @@ char getValue(long long index, const string password)
 		{
 			long long v{ index - begin };
 
-			return getValue(v+begin1,password);
+			return getValue(end1-v,password);
 		}
 	}
 
