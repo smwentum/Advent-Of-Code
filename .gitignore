@@ -208,3 +208,6 @@ $RECYCLE.BIN/
 
 .vs
 /2017/Oct 2025 c++/Day 1 Inverse Captcha/Day1.txt
+
+# If it is from vcpkg manifest mode:
+vcpkg_installed/
