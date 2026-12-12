@@ -52,7 +52,7 @@ int main()
 
 	Day7Part1(std::string(DATA_PATH) + "Day7.txt");
 	//Day7Part1V2(std::string(DATA_PATH) + "Day7.txt");
-	//Day7Part2(std::string(DATA_PATH) + "Day7.txt");
+	Day7Part2(std::string(DATA_PATH) + "Day7.txt");
 
 	cout << "\n" << endl;
 
