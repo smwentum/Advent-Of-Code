@@ -12,6 +12,7 @@
 #include "src/Includes/day5.h"
 #include "src/Includes/day6.h"
 #include "src/Includes/day7.h"
+#include "src/Includes/day8.h"
 
 using namespace std;
 
@@ -51,11 +52,14 @@ int main()
 
 	Day7Part1(std::string(DATA_PATH) + "Day7.txt");
 	//Day7Part1V2(std::string(DATA_PATH) + "Day7.txt");
-	Day7Part2(std::string(DATA_PATH) + "Day7.txt");
+	//Day7Part2(std::string(DATA_PATH) + "Day7.txt");
 
 	cout << "\n" << endl;
 
+	Day8Part1(std::string(DATA_PATH) + "Day8a1.txt");
 
+
+	cout << "\n" << endl; 
 
 	
 }
