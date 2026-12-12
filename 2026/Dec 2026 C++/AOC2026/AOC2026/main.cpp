@@ -57,7 +57,7 @@ int main()
 	cout << "\n" << endl;
 
 	Day8Part1(std::string(DATA_PATH) + "Day8.txt");
-
+	Day8Part2(std::string(DATA_PATH) + "Day8.txt"); 
 
 	cout << "\n" << endl; 
 
