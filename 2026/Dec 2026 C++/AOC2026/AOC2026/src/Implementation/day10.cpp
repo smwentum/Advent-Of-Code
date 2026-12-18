@@ -2,6 +2,8 @@
 #include <iostream>
 #include<string>
 #include<vector>
+#include<queue>
+#include <set>
 
 #include "../Includes/day10.h"
 using namespace std; 
@@ -25,10 +27,70 @@ void Day10Part1(std::string fileName)
 
 long long getSumOfMinMovements(const vector<string>& grid)
 {
-	long long sum = 0; 
+	long long sum1 = { 0 };
+	
+	vector<pair<int, int>> startPoints{};
+
+	for (int i = 0; i < grid.size(); i++)
+	{
+		for (int j = 0; j < grid[i].size(); j++)
+		{
+			if (grid[i][j] == '@')
+			{
+				startPoints.push_back(pair<int, int>(i, j));
+			}
+		}
+	}
 
 
-	return sum; 
+	pair<int, int> sentinel(-1, -1);
+	for (pair<int, int> pt : startPoints)
+	{
+		queue < pair<int, int>> que{};
+		set<pair<int, int>> set{};
+		que.push(pt);
+		que.push(sentinel); 
+		int count{0};
+		while (que.size()>0)
+		{
+			pair<int, int> curr = que.front();
+			que.pop(); 
+			if (curr.first == sentinel.first
+				&& curr.second == sentinel.second)
+			{
+				count++;
+				if (que.size() > 0)
+				{
+					que.push(sentinel);
+				}
+			}
+			else if (!set.contains(curr))
+			{
+				set.insert(curr);
+				if (grid[curr.first][curr.second] == '#')
+				{
+					continue;
+				}
+				else if (grid[curr.first][curr.second] == '.'
+					|| grid[curr.first][curr.second] == '@')
+				{
+					que.push(pair<int, int>(curr.first - 1, curr.second));
+					que.push(pair<int, int>(curr.first + 1, curr.second));
+					que.push(pair<int, int>(curr.first , curr.second+1));
+					que.push(pair<int, int>(curr.first, curr.second - 1));
+				}
+				else if (grid[curr.first][curr.second] == 'S')
+				{
+					sum1 += count;
+					break; 
+				}
+			}
+		}
+
+	}
+
+
+	return sum1; 
 }
 
 void GetDay10GridsFromFile(string fileName, vector<vector<string>> &grids)
