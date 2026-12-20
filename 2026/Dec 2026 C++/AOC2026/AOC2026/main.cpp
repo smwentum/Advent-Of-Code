@@ -15,6 +15,7 @@
 #include "src/Includes/day8.h"
 
 #include "src/Includes/day10.h"
+#include "src/Includes/day11.h"
 
 using namespace std;
 
@@ -67,5 +68,7 @@ int main()
 
 	Day10Part1(std::string(DATA_PATH) + "Day10.txt");
 
-	
+	cout << "\n" << endl;
+
+	Day11Part1(std::string(DATA_PATH) + "Day11.txt");
 }
